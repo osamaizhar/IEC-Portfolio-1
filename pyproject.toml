@@ -1,0 +1,33 @@
+# Tool settings only. Dependencies live in requirements.txt.
+
+[tool.pytest.ini_options]
+# `app` and `tests` are importable as top-level packages from backend/.
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+# Async tests run without per-test decorators.
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: calls real external services (Neon, Pinecone, Cohere, Groq); run with -m live",
+]
+# Live tests are opt-in so a normal run is offline, fast and free.
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["backend"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify, naming
+select = ["E", "F", "I", "B", "UP", "SIM", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+# Jupyter runs top-level `await` in notebook cells, so F704 is a false positive there.
+"*.ipynb" = ["F704"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "backend"
+ignore_missing_imports = true
+warn_unused_ignores = true

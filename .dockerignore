@@ -1,0 +1,17 @@
+# Keep the build context small and secrets out of the image.
+.env
+.env.*
+!.env.example
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+frontend
+docs
+backend/tests
+backend/notebooks
+backend/evals/results
+*.pdf

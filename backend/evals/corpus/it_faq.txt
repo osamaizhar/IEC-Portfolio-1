@@ -1,0 +1,16 @@
+Kestrel Robotics Ltd IT help desk: frequently asked questions
+
+How do I reset my password?
+Use the self-service portal at id.kestrel.example. If you are locked out, call the help
+desk on extension 4400, staffed from 08:00 to 18:00 on working days.
+
+How do I connect to the VPN?
+Install the WireGuard client from the software centre and import the profile emailed to
+you on your first day. The VPN is required for the finance and HR systems.
+
+Can I use my personal laptop for work?
+No. Only company-managed devices may access company systems. Personal phones may be
+used for email after enrolling them in device management.
+
+How long are deleted emails kept?
+Deleted emails stay in the recovery folder for 30 days and are then removed permanently.

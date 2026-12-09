@@ -1,0 +1,22 @@
+# Render blueprint for the API (Bonus H). In the Render dashboard: New → Blueprint →
+# pick this repo. Secrets are entered in the dashboard (sync: false), never committed.
+services:
+  - type: web
+    name: rag-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: COHERE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false

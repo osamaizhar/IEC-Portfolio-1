@@ -1,0 +1,23 @@
+# Checks that run on every `git commit` (set up once with: pre-commit install).
+# Local hooks use the tools already installed in .venv, so nothing extra is downloaded
+# and the versions match requirements.txt.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (lint)
+        entry: ruff check --force-exclude
+        language: system
+        types_or: [python, jupyter]
+      - id: ruff-format
+        name: ruff format (style)
+        entry: ruff format --check --force-exclude
+        language: system
+        types_or: [python, jupyter]
+      - id: detect-secrets
+        name: detect-secrets (block API keys and passwords)
+        # Fails the commit when a file contains a secret not already listed (and
+        # reviewed) in .secrets.baseline. `.env` is git-ignored and never committed.
+        entry: detect-secrets-hook --baseline .secrets.baseline
+        language: system
+        exclude: ^(\.secrets\.baseline|frontend/package-lock\.json)$

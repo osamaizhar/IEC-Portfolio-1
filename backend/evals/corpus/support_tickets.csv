@@ -1,0 +1,9 @@
+Ticket,Product,Category,Priority,Resolution hours
+T-1001,KR-5 Arm,Calibration,High,6
+T-1002,KR-5 Arm,Firmware,Medium,20
+T-1003,Vision Kit,Camera driver,Low,48
+T-1004,KR-5 Arm,Gripper jam,High,3
+T-1005,Fleet Console,Login,Medium,2
+T-1006,Vision Kit,Lens fogging,Medium,30
+T-1007,Fleet Console,Report export,Low,72
+T-1008,KR-5 Arm,Emergency stop,Critical,1

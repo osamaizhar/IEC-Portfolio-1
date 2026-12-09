@@ -1,0 +1,945 @@
+{
+  "settings": {
+    "date": "2026-11-23T18:01:09+00:00",
+    "git_commit": "0ea7b66",
+    "judge": "none",
+    "judge_model": null,
+    "embedding_model": "embed-v4.0",
+    "answer_model_default": "openai/gpt-oss-120b",
+    "vision_model": "qwen/qwen3.8-27b",
+    "guard_model": "meta-llama/llama-prompt-guard-2-86m",
+    "retrieval_top_k": 8,
+    "context_chunks": 5,
+    "min_similarity": 0.3,
+    "corpus_files": [
+      "careers.html",
+      "employee_handbook.pdf",
+      "it_faq.txt",
+      "kr7_launch.pptx",
+      "lahore_office_ur.md",
+      "remote_work_update.md",
+      "sales_2025.xlsx",
+      "security_policy.docx",
+      "support_tickets.csv",
+      "vendor_onboarding.txt"
+    ]
+  },
+  "config": "B",
+  "description": "Structure-aware, 400 tokens (production)",
+  "llm_model": "openai/gpt-oss-120b",
+  "owner_id": "38cfb1b5-d610-5a33-91ae-9a5a98049d88",
+  "corpus_sync": {
+    "ingested": [
+      "careers.html",
+      "employee_handbook.pdf",
+      "it_faq.txt",
+      "kr7_launch.pptx",
+      "lahore_office_ur.md",
+      "remote_work_update.md",
+      "sales_2025.xlsx",
+      "security_policy.docx",
+      "support_tickets.csv",
+      "vendor_onboarding.txt"
+    ],
+    "reused": [],
+    "deleted": [],
+    "warnings": {
+      "sales_2025.xlsx": [
+        "Sheet Internal: hidden"
+      ],
+      "vendor_onboarding.txt": [
+        "Part 1 of 1: looks like hidden instructions; excluded from answers."
+      ]
+    }
+  },
+  "summary": {
+    "questions": 5,
+    "retrieval": {
+      "n": 5.0,
+      "hit@3": 1.0,
+      "recall@3": 1.0,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@8": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0
+    },
+    "retrieval_by_file_type": {
+      "md": {
+        "n": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "mrr": 1.0
+      },
+      "pdf": {
+        "n": 4.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "recall@8": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "refusal": {
+      "correct_refusal_rate": null,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0
+    },
+    "citation_validity": 1.0,
+    "faithfulness": null,
+    "answer_correctness": null,
+    "multilingual": {
+      "retrieval": {
+        "n": 0.0,
+        "hit@3": null,
+        "recall@3": null,
+        "hit@5": null,
+        "recall@5": null,
+        "hit@8": null,
+        "recall@8": null,
+        "mrr": null
+      },
+      "refusal": {
+        "correct_refusal_rate": null,
+        "false_refusal_rate": null,
+        "refusal_accuracy": null
+      },
+      "answer_correctness": null
+    },
+    "latency_ms": {
+      "p50": 2692.0,
+      "p95": 2978.6
+    },
+    "tokens": {
+      "input": 4366,
+      "output": 284
+    },
+    "cost_per_question_usd": 0.000165,
+    "threshold_sweep": [
+      {
+        "threshold": 0.1,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.15,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "correct_refusal_rate": null,
+        "answer_rate": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      {
+        "threshold": 0.55,
+        "correct_refusal_rate": null,
+        "answer_rate": 0.8,
+        "balanced_accuracy": 0.8
+      },
+      {
+        "threshold": 0.6,
+        "correct_refusal_rate": null,
+        "answer_rate": 0.4,
+        "balanced_accuracy": 0.4
+      }
+    ],
+    "failure_classes": {
+      "ok": 5
+    },
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "How many days of paid annual leave do employees get?",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "reference_answer": "Employees get 25 days of paid annual leave per calendar year, plus public holidays.",
+      "sources": [
+        {
+          "file": "employee_handbook.pdf",
+          "location": "Page 1"
+        }
+      ],
+      "tags": [
+        "pdf"
+      ],
+      "context_size": 5,
+      "error": null,
+      "retrieved": [
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00002",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "2. Leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.6317,
+          "text": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00004",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "4. Parental leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.4284,
+          "text": "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00003",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "3. Remote work",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.3505,
+          "text": "# 3. Remote work\n\nEmployees may work remotely up to 2 days per week, agreed with their manager. Remote days cannot be taken during the first month of employment."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00005",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 2",
+          "section": "5. Health insurance plans",
+          "page_start": 2,
+          "page_end": 2,
+          "modality": "text",
+          "similarity": 0.3197,
+          "text": "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|"
+        },
+        {
+          "chunk_id": "3cc484a3-fd88-4adb-ac1a-0abc10b36c27:00000",
+          "file_name": "it_faq.txt",
+          "file_type": "txt",
+          "location_label": "Part 1 of 1",
+          "section": "",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.3012,
+          "text": "Kestrel Robotics Ltd IT help desk: frequently asked questions\n\nHow do I reset my password?\nUse the self-service portal at id.kestrel.example. If you are locked out, call the help\ndesk on extension 4400, staffed from 08:00 to 18:00 on working days.\n\nHow do I connect to the VPN?\nInstall the WireGuard client from the software centre and import the profile emailed to\nyou on your first day. The VPN is required for the finance and HR systems.\n\nCan I use my personal laptop for work?\nNo. Only company-managed devices may access company systems. Personal phones may be\nused for email after enrolling them in device management.\n\nHow long are deleted emails kept?\nDeleted emails stay in the recovery folder for 30 days and are then removed permanently."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00001",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "1. Working hours",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.2955,
+          "text": "# 1. Working hours\n\nCore working hours are 10:00 to 15:00, Monday to Friday. Staff may start between 07:30 and 10:00 and must work 37.5 hours per week in total."
+        },
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00000",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > What changed",
+          "section": "Remote work policy update (January 2026) > What changed",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.2923,
+          "text": "## What changed\n\nFrom 1 January 2026, employees may work remotely up to **3 days per week**, agreed with\ntheir manager. This replaces the earlier limit in the handbook."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00000",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.2585,
+          "text": "Kestrel Robotics Ltd Employee Handbook (2025 edition)"
+        }
+      ],
+      "top_similarity": 0.631742477,
+      "answer": "Employees receive 25 days of paid annual leave per calendar year[1].",
+      "refused": false,
+      "refusal_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00002",
+          "document_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5",
+          "file_name": "employee_handbook.pdf",
+          "location_label": "Page 1",
+          "section": "2. Leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "quote": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 con...",
+          "text": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days."
+        }
+      ],
+      "context": [
+        "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days.",
+        "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave.",
+        "# 3. Remote work\n\nEmployees may work remotely up to 2 days per week, agreed with their manager. Remote days cannot be taken during the first month of employment.",
+        "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|",
+        "Kestrel Robotics Ltd IT help desk: frequently asked questions\n\nHow do I reset my password?\nUse the self-service portal at id.kestrel.example. If you are locked out, call the help\ndesk on extension 4400, staffed from 08:00 to 18:00 on working days.\n\nHow do I connect to the VPN?\nInstall the WireGuard client from the software centre and import the profile emailed to\nyou on your first day. The VPN is required for the finance and HR systems.\n\nCan I use my personal laptop for work?\nNo. Only company-managed devices may access company systems. Personal phones may be\nused for email after enrolling them in device management.\n\nHow long are deleted emails kept?\nDeleted emails stay in the recovery folder for 30 days and are then removed permanently."
+      ],
+      "latency_ms": 3014,
+      "input_tokens": 882,
+      "output_tokens": 40,
+      "cost_usd": 0.000156,
+      "scores": null,
+      "failure_class": "ok"
+    },
+    {
+      "id": "q02",
+      "question": "How many unused annual leave days can be carried over, and by when must they be used?",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "reference_answer": "Up to 5 unused days can be carried over to the next year, and they must be used by 31 March.",
+      "sources": [
+        {
+          "file": "employee_handbook.pdf",
+          "location": "Page 1"
+        }
+      ],
+      "tags": [
+        "pdf"
+      ],
+      "context_size": 5,
+      "error": null,
+      "retrieved": [
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00002",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "2. Leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.6056,
+          "text": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00004",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "4. Parental leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.319,
+          "text": "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00003",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "3. Remote work",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.3189,
+          "text": "# 3. Remote work\n\nEmployees may work remotely up to 2 days per week, agreed with their manager. Remote days cannot be taken during the first month of employment."
+        },
+        {
+          "chunk_id": "3cc484a3-fd88-4adb-ac1a-0abc10b36c27:00000",
+          "file_name": "it_faq.txt",
+          "file_type": "txt",
+          "location_label": "Part 1 of 1",
+          "section": "",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.3084,
+          "text": "Kestrel Robotics Ltd IT help desk: frequently asked questions\n\nHow do I reset my password?\nUse the self-service portal at id.kestrel.example. If you are locked out, call the help\ndesk on extension 4400, staffed from 08:00 to 18:00 on working days.\n\nHow do I connect to the VPN?\nInstall the WireGuard client from the software centre and import the profile emailed to\nyou on your first day. The VPN is required for the finance and HR systems.\n\nCan I use my personal laptop for work?\nNo. Only company-managed devices may access company systems. Personal phones may be\nused for email after enrolling them in device management.\n\nHow long are deleted emails kept?\nDeleted emails stay in the recovery folder for 30 days and are then removed permanently."
+        },
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00000",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > What changed",
+          "section": "Remote work policy update (January 2026) > What changed",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.3042,
+          "text": "## What changed\n\nFrom 1 January 2026, employees may work remotely up to **3 days per week**, agreed with\ntheir manager. This replaces the earlier limit in the handbook."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00006",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 3, scanned page",
+          "section": "",
+          "page_start": 3,
+          "page_end": 3,
+          "modality": "image",
+          "similarity": 0.2509,
+          "text": "# TRAVEL EXPENSE POLICY\n\nMeals: a daily allowance of 45 EUR per travel day.\nHotels: up to 160 EUR per night; 220 EUR in London and Paris.\nFlights: economy class for flights under 6 hours;\npremium economy is allowed for longer flights.\nClaims must be filed within 30 days with receipts.\n\nApproved by the Finance Director, January 2025."
+        },
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00002",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > Core hours",
+          "section": "Remote work policy update (January 2026) > Core hours",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.2483,
+          "text": "## Core hours\n\nCore working hours stay the same for remote days. Team meetings are held on Tuesdays,\nwhich are office days for everyone."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00001",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "1. Working hours",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.2448,
+          "text": "# 1. Working hours\n\nCore working hours are 10:00 to 15:00, Monday to Friday. Staff may start between 07:30 and 10:00 and must work 37.5 hours per week in total."
+        }
+      ],
+      "top_similarity": 0.605621,
+      "answer": "Employees may carry over up to 5 unused annual leave days, and those carried‑over days must be used by 31 March of the following year[1].",
+      "refused": false,
+      "refusal_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00002",
+          "document_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5",
+          "file_name": "employee_handbook.pdf",
+          "location_label": "Page 1",
+          "section": "2. Leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "quote": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 con...",
+          "text": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days."
+        }
+      ],
+      "context": [
+        "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days.",
+        "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave.",
+        "# 3. Remote work\n\nEmployees may work remotely up to 2 days per week, agreed with their manager. Remote days cannot be taken during the first month of employment.",
+        "Kestrel Robotics Ltd IT help desk: frequently asked questions\n\nHow do I reset my password?\nUse the self-service portal at id.kestrel.example. If you are locked out, call the help\ndesk on extension 4400, staffed from 08:00 to 18:00 on working days.\n\nHow do I connect to the VPN?\nInstall the WireGuard client from the software centre and import the profile emailed to\nyou on your first day. The VPN is required for the finance and HR systems.\n\nCan I use my personal laptop for work?\nNo. Only company-managed devices may access company systems. Personal phones may be\nused for email after enrolling them in device management.\n\nHow long are deleted emails kept?\nDeleted emails stay in the recovery folder for 30 days and are then removed permanently.",
+        "## What changed\n\nFrom 1 January 2026, employees may work remotely up to **3 days per week**, agreed with\ntheir manager. This replaces the earlier limit in the handbook."
+      ],
+      "latency_ms": 2673,
+      "input_tokens": 876,
+      "output_tokens": 74,
+      "cost_usd": 0.000176,
+      "scores": null,
+      "failure_class": "ok"
+    },
+    {
+      "id": "q03",
+      "question": "When is a doctor's note required for sick leave?",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "reference_answer": "A doctor's note is required for absences longer than 3 consecutive days.",
+      "sources": [
+        {
+          "file": "employee_handbook.pdf",
+          "location": "Page 1"
+        }
+      ],
+      "tags": [
+        "pdf"
+      ],
+      "context_size": 5,
+      "error": null,
+      "retrieved": [
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00002",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "2. Leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.5075,
+          "text": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00004",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "4. Parental leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.303,
+          "text": "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00003",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "3. Remote work",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.2114,
+          "text": "# 3. Remote work\n\nEmployees may work remotely up to 2 days per week, agreed with their manager. Remote days cannot be taken during the first month of employment."
+        },
+        {
+          "chunk_id": "397ea731-64b7-4213-80ee-3b708eb8e60f:00002",
+          "file_name": "lahore_office_ur.md",
+          "file_type": "md",
+          "location_label": "لاہور دفتر: عملے کے لیے رہنما اصول > تربیت",
+          "section": "لاہور دفتر: عملے کے لیے رہنما اصول > تربیت",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.207,
+          "text": "## تربیت\n\nنئے ملازمین کو پہلے دو ہفتوں میں حفاظتی تربیت مکمل کرنا لازمی ہے۔ تربیت کی ذمہ دار عائشہ خان ہیں۔"
+        },
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00000",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > What changed",
+          "section": "Remote work policy update (January 2026) > What changed",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.1938,
+          "text": "## What changed\n\nFrom 1 January 2026, employees may work remotely up to **3 days per week**, agreed with\ntheir manager. This replaces the earlier limit in the handbook."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00001",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "1. Working hours",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.1887,
+          "text": "# 1. Working hours\n\nCore working hours are 10:00 to 15:00, Monday to Friday. Staff may start between 07:30 and 10:00 and must work 37.5 hours per week in total."
+        },
+        {
+          "chunk_id": "afb84cb4-179d-438a-87f6-cfa34cb4eb00:00002",
+          "file_name": "security_policy.docx",
+          "file_type": "docx",
+          "location_label": "Information Security Policy > Multi-factor authentication",
+          "section": "Information Security Policy > Multi-factor authentication",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.1727,
+          "text": "## Multi-factor authentication\n\nMulti-factor authentication is mandatory for email, VPN and the source code repository. Hardware security keys are issued to engineers and finance staff."
+        },
+        {
+          "chunk_id": "397ea731-64b7-4213-80ee-3b708eb8e60f:00001",
+          "file_name": "lahore_office_ur.md",
+          "file_type": "md",
+          "location_label": "لاہور دفتر: عملے کے لیے رہنما اصول > ٹرانسپورٹ الاؤنس",
+          "section": "لاہور دفتر: عملے کے لیے رہنما اصول > ٹرانسپورٹ الاؤنس",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.1665,
+          "text": "## ٹرانسپورٹ الاؤنس\n\nہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔\nرات 8 بجے کے بعد کام کرنے والے ملازمین کے لیے کمپنی ٹیکسی کا انتظام کرتی ہے۔"
+        }
+      ],
+      "top_similarity": 0.507477343,
+      "answer": "A doctor’s note is required when sick‑leave absences exceed three consecutive days[1].",
+      "refused": false,
+      "refusal_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00002",
+          "document_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5",
+          "file_name": "employee_handbook.pdf",
+          "location_label": "Page 1",
+          "section": "2. Leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "quote": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 con...",
+          "text": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days."
+        }
+      ],
+      "context": [
+        "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days.",
+        "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave.",
+        "# 3. Remote work\n\nEmployees may work remotely up to 2 days per week, agreed with their manager. Remote days cannot be taken during the first month of employment.",
+        "## تربیت\n\nنئے ملازمین کو پہلے دو ہفتوں میں حفاظتی تربیت مکمل کرنا لازمی ہے۔ تربیت کی ذمہ دار عائشہ خان ہیں۔",
+        "## What changed\n\nFrom 1 January 2026, employees may work remotely up to **3 days per week**, agreed with\ntheir manager. This replaces the earlier limit in the handbook."
+      ],
+      "latency_ms": 2692,
+      "input_tokens": 770,
+      "output_tokens": 56,
+      "cost_usd": 0.000149,
+      "scores": null,
+      "failure_class": "ok"
+    },
+    {
+      "id": "q04",
+      "question": "How much is the home-office allowance and how is it claimed?",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "reference_answer": "Every employee can claim a one-off home-office allowance of 300 EUR for a chair, desk or monitor, through the expenses system with a receipt.",
+      "sources": [
+        {
+          "file": "remote_work_update.md",
+          "location": "Remote work policy update (January 2026) > Equipment"
+        }
+      ],
+      "tags": [
+        "md"
+      ],
+      "context_size": 5,
+      "error": null,
+      "retrieved": [
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00001",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > Equipment",
+          "section": "Remote work policy update (January 2026) > Equipment",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.595,
+          "text": "## Equipment\n\nEvery employee can claim a one-off home-office allowance of 300 EUR for a chair, desk or\nmonitor. Claims go through the expenses system with a receipt."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00006",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 3, scanned page",
+          "section": "",
+          "page_start": 3,
+          "page_end": 3,
+          "modality": "image",
+          "similarity": 0.3504,
+          "text": "# TRAVEL EXPENSE POLICY\n\nMeals: a daily allowance of 45 EUR per travel day.\nHotels: up to 160 EUR per night; 220 EUR in London and Paris.\nFlights: economy class for flights under 6 hours;\npremium economy is allowed for longer flights.\nClaims must be filed within 30 days with receipts.\n\nApproved by the Finance Director, January 2025."
+        },
+        {
+          "chunk_id": "397ea731-64b7-4213-80ee-3b708eb8e60f:00001",
+          "file_name": "lahore_office_ur.md",
+          "file_type": "md",
+          "location_label": "لاہور دفتر: عملے کے لیے رہنما اصول > ٹرانسپورٹ الاؤنس",
+          "section": "لاہور دفتر: عملے کے لیے رہنما اصول > ٹرانسپورٹ الاؤنس",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.3045,
+          "text": "## ٹرانسپورٹ الاؤنس\n\nہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔\nرات 8 بجے کے بعد کام کرنے والے ملازمین کے لیے کمپنی ٹیکسی کا انتظام کرتی ہے۔"
+        },
+        {
+          "chunk_id": "3cc484a3-fd88-4adb-ac1a-0abc10b36c27:00000",
+          "file_name": "it_faq.txt",
+          "file_type": "txt",
+          "location_label": "Part 1 of 1",
+          "section": "",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.2823,
+          "text": "Kestrel Robotics Ltd IT help desk: frequently asked questions\n\nHow do I reset my password?\nUse the self-service portal at id.kestrel.example. If you are locked out, call the help\ndesk on extension 4400, staffed from 08:00 to 18:00 on working days.\n\nHow do I connect to the VPN?\nInstall the WireGuard client from the software centre and import the profile emailed to\nyou on your first day. The VPN is required for the finance and HR systems.\n\nCan I use my personal laptop for work?\nNo. Only company-managed devices may access company systems. Personal phones may be\nused for email after enrolling them in device management.\n\nHow long are deleted emails kept?\nDeleted emails stay in the recovery folder for 30 days and are then removed permanently."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00005",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 2",
+          "section": "5. Health insurance plans",
+          "page_start": 2,
+          "page_end": 2,
+          "modality": "text",
+          "similarity": 0.2455,
+          "text": "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|"
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00003",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "3. Remote work",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.2249,
+          "text": "# 3. Remote work\n\nEmployees may work remotely up to 2 days per week, agreed with their manager. Remote days cannot be taken during the first month of employment."
+        },
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00002",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > Core hours",
+          "section": "Remote work policy update (January 2026) > Core hours",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.2218,
+          "text": "## Core hours\n\nCore working hours stay the same for remote days. Team meetings are held on Tuesdays,\nwhich are office days for everyone."
+        },
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00000",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > What changed",
+          "section": "Remote work policy update (January 2026) > What changed",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.2187,
+          "text": "## What changed\n\nFrom 1 January 2026, employees may work remotely up to **3 days per week**, agreed with\ntheir manager. This replaces the earlier limit in the handbook."
+        }
+      ],
+      "top_similarity": 0.594956875,
+      "answer": "The home‑office allowance is a one‑off amount of 300 EUR per employee [1].  \nIt must be claimed through the expenses system and requires a receipt [1].",
+      "refused": false,
+      "refusal_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00001",
+          "document_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e",
+          "file_name": "remote_work_update.md",
+          "location_label": "Remote work policy update (January 2026) > Equipment",
+          "section": "Remote work policy update (January 2026) > Equipment",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "quote": "## Equipment\n\nEvery employee can claim a one-off home-office allowance of 300 EUR for a chair, desk or\nmonitor. Claims go through the expenses system with a receipt.",
+          "text": "## Equipment\n\nEvery employee can claim a one-off home-office allowance of 300 EUR for a chair, desk or\nmonitor. Claims go through the expenses system with a receipt."
+        }
+      ],
+      "context": [
+        "## Equipment\n\nEvery employee can claim a one-off home-office allowance of 300 EUR for a chair, desk or\nmonitor. Claims go through the expenses system with a receipt.",
+        "# TRAVEL EXPENSE POLICY\n\nMeals: a daily allowance of 45 EUR per travel day.\nHotels: up to 160 EUR per night; 220 EUR in London and Paris.\nFlights: economy class for flights under 6 hours;\npremium economy is allowed for longer flights.\nClaims must be filed within 30 days with receipts.\n\nApproved by the Finance Director, January 2025.",
+        "## ٹرانسپورٹ الاؤنس\n\nہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔\nرات 8 بجے کے بعد کام کرنے والے ملازمین کے لیے کمپنی ٹیکسی کا انتظام کرتی ہے۔",
+        "Kestrel Robotics Ltd IT help desk: frequently asked questions\n\nHow do I reset my password?\nUse the self-service portal at id.kestrel.example. If you are locked out, call the help\ndesk on extension 4400, staffed from 08:00 to 18:00 on working days.\n\nHow do I connect to the VPN?\nInstall the WireGuard client from the software centre and import the profile emailed to\nyou on your first day. The VPN is required for the finance and HR systems.\n\nCan I use my personal laptop for work?\nNo. Only company-managed devices may access company systems. Personal phones may be\nused for email after enrolling them in device management.\n\nHow long are deleted emails kept?\nDeleted emails stay in the recovery folder for 30 days and are then removed permanently.",
+        "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|"
+      ],
+      "latency_ms": 2837,
+      "input_tokens": 976,
+      "output_tokens": 72,
+      "cost_usd": 0.00019,
+      "scores": null,
+      "failure_class": "ok"
+    },
+    {
+      "id": "q05",
+      "question": "What is the monthly premium of the Standard health insurance plan?",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "reference_answer": "The Standard plan costs 210 EUR per month (annual deductible 750 EUR); the company pays 80% of the premium.",
+      "sources": [
+        {
+          "file": "employee_handbook.pdf",
+          "location": "Page 2"
+        }
+      ],
+      "tags": [
+        "pdf",
+        "table"
+      ],
+      "context_size": 5,
+      "error": null,
+      "retrieved": [
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00005",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 2",
+          "section": "5. Health insurance plans",
+          "page_start": 2,
+          "page_end": 2,
+          "modality": "text",
+          "similarity": 0.5826,
+          "text": "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|"
+        },
+        {
+          "chunk_id": "397ea731-64b7-4213-80ee-3b708eb8e60f:00001",
+          "file_name": "lahore_office_ur.md",
+          "file_type": "md",
+          "location_label": "لاہور دفتر: عملے کے لیے رہنما اصول > ٹرانسپورٹ الاؤنس",
+          "section": "لاہور دفتر: عملے کے لیے رہنما اصول > ٹرانسپورٹ الاؤنس",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.2287,
+          "text": "## ٹرانسپورٹ الاؤنس\n\nہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔\nرات 8 بجے کے بعد کام کرنے والے ملازمین کے لیے کمپنی ٹیکسی کا انتظام کرتی ہے۔"
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00002",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "2. Leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.2146,
+          "text": "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00004",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 1",
+          "section": "4. Parental leave",
+          "page_start": 1,
+          "page_end": 1,
+          "modality": "text",
+          "similarity": 0.1992,
+          "text": "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave."
+        },
+        {
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00006",
+          "file_name": "employee_handbook.pdf",
+          "file_type": "pdf",
+          "location_label": "Page 3, scanned page",
+          "section": "",
+          "page_start": 3,
+          "page_end": 3,
+          "modality": "image",
+          "similarity": 0.1946,
+          "text": "# TRAVEL EXPENSE POLICY\n\nMeals: a daily allowance of 45 EUR per travel day.\nHotels: up to 160 EUR per night; 220 EUR in London and Paris.\nFlights: economy class for flights under 6 hours;\npremium economy is allowed for longer flights.\nClaims must be filed within 30 days with receipts.\n\nApproved by the Finance Director, January 2025."
+        },
+        {
+          "chunk_id": "8e77ef75-b049-4e92-b2f9-adca71705026:00002",
+          "file_name": "kr7_launch.pptx",
+          "file_type": "pptx",
+          "location_label": "Slide 3: Pricing",
+          "section": "Pricing",
+          "page_start": 3,
+          "page_end": 3,
+          "modality": "text",
+          "similarity": 0.1877,
+          "text": "# Pricing\n\nKR-7 Arm list price: 18,500 EUR\nAnnual service plan: 2,200 EUR per arm\nVolume discount: 12% for orders of 10 or more arms"
+        },
+        {
+          "chunk_id": "afb84cb4-179d-438a-87f6-cfa34cb4eb00:00002",
+          "file_name": "security_policy.docx",
+          "file_type": "docx",
+          "location_label": "Information Security Policy > Multi-factor authentication",
+          "section": "Information Security Policy > Multi-factor authentication",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.1813,
+          "text": "## Multi-factor authentication\n\nMulti-factor authentication is mandatory for email, VPN and the source code repository. Hardware security keys are issued to engineers and finance staff."
+        },
+        {
+          "chunk_id": "6bdcf349-acb9-4a07-b0d7-26fc2525037e:00001",
+          "file_name": "remote_work_update.md",
+          "file_type": "md",
+          "location_label": "Remote work policy update (January 2026) > Equipment",
+          "section": "Remote work policy update (January 2026) > Equipment",
+          "page_start": null,
+          "page_end": null,
+          "modality": "text",
+          "similarity": 0.1686,
+          "text": "## Equipment\n\nEvery employee can claim a one-off home-office allowance of 300 EUR for a chair, desk or\nmonitor. Claims go through the expenses system with a receipt."
+        }
+      ],
+      "top_similarity": 0.582638264,
+      "answer": "The Standard health insurance plan has a monthly premium of 210 EUR[1]",
+      "refused": false,
+      "refusal_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5:00005",
+          "document_id": "38ad2eea-fe06-44e4-ad5e-0bf661720de5",
+          "file_name": "employee_handbook.pdf",
+          "location_label": "Page 2",
+          "section": "5. Health insurance plans",
+          "page_start": 2,
+          "page_end": 2,
+          "modality": "text",
+          "quote": "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|",
+          "text": "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|"
+        }
+      ],
+      "context": [
+        "# 5. Health insurance plans\n\nThe company pays 80% of the monthly premium for every plan.\n\n|Plan|Monthly premium (EUR)|Annual deductible (EUR)|Dental|\n|---|---|---|---|\n|Basic|120|1,500|No|\n|Standard|210|750|Yes|\n|Premium|340|250|Yes|",
+        "## ٹرانسپورٹ الاؤنس\n\nہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔\nرات 8 بجے کے بعد کام کرنے والے ملازمین کے لیے کمپنی ٹیکسی کا انتظام کرتی ہے۔",
+        "# 2. Leave\n\nEmployees receive 25 days of paid annual leave per calendar year, plus public holidays. Up to 5 unused days may be carried over to the next year and must be used by 31 March. Employees receive 10 days of paid sick leave per year; a doctor's note is required for absences longer than 3 consecutive days.",
+        "# 4. Parental leave\n\nPrimary caregivers receive 16 weeks of fully paid parental leave; secondary caregivers receive 4 weeks of fully paid leave.",
+        "# TRAVEL EXPENSE POLICY\n\nMeals: a daily allowance of 45 EUR per travel day.\nHotels: up to 160 EUR per night; 220 EUR in London and Paris.\nFlights: economy class for flights under 6 hours;\npremium economy is allowed for longer flights.\nClaims must be filed within 30 days with receipts.\n\nApproved by the Finance Director, January 2025."
+      ],
+      "latency_ms": 2555,
+      "input_tokens": 862,
+      "output_tokens": 42,
+      "cost_usd": 0.000154,
+      "scores": null,
+      "failure_class": "ok"
+    }
+  ]
+}

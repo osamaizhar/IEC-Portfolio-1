@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   Design tokens. The interface is quiet ink-on-paper; the one loud element is the
+   highlighter green that marks evidence: citation chips, cited passages and the
+   similarity strokes all use it, so "this answer came from here" reads at a glance.
+   Refusals use amber, errors red, so neither is ever mistaken for an answer.
+   ────────────────────────────────────────────────────────────────────────────── */
+:root {
+  --paper: #f6f7f9;
+  --surface: #ffffff;
+  --sunken: #eef1f5;
+  --ink: #17212f;
+  --muted: #566274;
+  --rule: #dce1e8;
+  --accent: #2b4acb;
+  --accent-hover: #213ca9;
+  --accent-ink: #ffffff;
+  --mark: #cff5d9;
+  --mark-strong: #6fd48e;
+  --mark-ink: #0b5229;
+  --warn-bg: #fff4db;
+  --warn-rule: #efc36a;
+  --warn-ink: #6e3d00;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #0e131a;
+  --surface: #151c26;
+  --sunken: #1b2430;
+  --ink: #e5eaf1;
+  --muted: #9aa5b5;
+  --rule: #2a3544;
+  --accent: #8ea3ff;
+  --accent-hover: #a9b9ff;
+  --accent-ink: #0e131a;
+  --mark: #1d4a31;
+  --mark-strong: #3fae68;
+  --mark-ink: #b9f1cb;
+  --warn-bg: #33270f;
+  --warn-rule: #7a5a1c;
+  --warn-ink: #f4cb80;
+  --danger: #ff8f85;
+  --danger-bg: #3a1c1a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-mark: var(--mark);
+  --color-mark-strong: var(--mark-strong);
+  --color-mark-ink: var(--mark-ink);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-rule: var(--warn-rule);
+  --color-warn-ink: var(--warn-ink);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", "Noto Naskh Arabic", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  dialog::backdrop {
+    background: rgb(10 14 20 / 0.55);
+  }
+}
+
+/* Custom classes live in the components layer so Tailwind utilities can still
+   override them (unlayered CSS would beat every utility). */
+@layer components {
+  /* A highlighter stroke: slightly uneven ends, like a real marker pass. */
+  .marker-stroke {
+    background: var(--mark-strong);
+    border-radius: 2px 7px 3px 6px;
+  }
+
+  /* Loading placeholders (skeletons, not spinners). */
+  .skeleton {
+    background: linear-gradient(90deg, var(--sunken) 0%, var(--rule) 50%, var(--sunken) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    border-radius: 4px;
+  }
+
+  /* Indeterminate bar while the server reads and indexes an uploaded file. */
+  .progress-indeterminate {
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-indeterminate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: var(--accent);
+    border-radius: inherit;
+    animation: slide 1.2s ease-in-out infinite;
+  }
+
+  /* The caret shown at the end of an answer while it is still being written. */
+  .typing-caret::after {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    margin-inline-start: 2px;
+    vertical-align: -0.12em;
+    background: var(--accent);
+    animation: blink 1s steps(2, start) infinite;
+  }
+
+  /* The passage a citation chip points to flashes once, then stays outlined. */
+  .flash {
+    animation: flash 1.2s ease-out 1;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes flash {
+  0% {
+    box-shadow: 0 0 0 4px var(--mark-strong);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .progress-indeterminate::after,
+  .typing-caret::after,
+  .flash {
+    animation: none;
+  }
+}

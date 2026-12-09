@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "Ag5B-_m0n0bGqXkZzNYSe",
+      "type": "text",
+      "x": 647.5207239040535,
+      "y": -14.958645274464459,
+      "width": 618.1785278320312,
+      "height": 429.28921983295334,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aL",
+      "roundness": null,
+      "seed": 1758236795,
+      "version": 569,
+      "versionNonce": 1105668795,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796231489819,
+      "link": null,
+      "locked": false,
+      "text": "1. Attendance is mandatory \n     - 2 sessions 2h per week\n\n2. 1 assignment needs to be completed per week\n\n3. 2 certifications per month\n\n4. 1.5 months ke baad portfolio project\n        -  2 portfolio projects\n\n5. Email for concerns . Don't message or call \n\n",
+      "fontSize": 26.41779814356636,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "1. Attendance is mandatory \n     - 2 sessions 2h per week\n\n2. 1 assignment needs to be completed per week\n\n3. 2 certifications per month\n\n4. 1.5 months ke baad portfolio project\n        -  2 portfolio projects\n\n5. Email for concerns . Don't message or call \n\n",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

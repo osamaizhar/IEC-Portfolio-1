@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Evaluation Report</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--muted:#62666d;--line:#e3e3df;
+--accent:#2f5bd3;--ok:#1f8a5b;--warn:#c07a12;--bad:#c0392b;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121316;--card:#1b1d21;
+--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2f35;--accent:#7b9cff;--ok:#4cc38a;--warn:#e3a43b;
+--bad:#f07167;}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 10px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;
+overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.win{color:var(--ok);font-weight:600}.muted{color:var(--muted)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;
+border:1px solid var(--line)}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}
+.chart{width:100%;max-width:640px;height:auto}.grid{stroke:var(--line)}
+.tick{fill:var(--muted);font-size:11px}.current{stroke:var(--muted);stroke-dasharray:4 4}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}
+dt{color:var(--muted)}dd{margin:0}
+</style></head><body><main>
+<h1>RAG evaluation report</h1>
+<p class="sub">Judge: <b>opus</b> · 2026-11-23T18:17:47+00:00 · commit
+0ea7b66 · 5 configuration(s)</p>
+
+<h2>Run settings</h2>
+<div class="card"><dl>
+<dt>date</dt><dd>2026-11-23T18:17:47+00:00</dd><dt>git_commit</dt><dd>0ea7b66</dd><dt>judge</dt><dd>opus</dd><dt>judge_model</dt><dd>claude-opus-5-5</dd><dt>embedding_model</dt><dd>embed-v4.0</dd><dt>answer_model_default</dt><dd>openai/gpt-oss-120b</dd><dt>vision_model</dt><dd>qwen/qwen3.8-27b</dd><dt>guard_model</dt><dd>meta-llama/llama-prompt-guard-2-86m</dd><dt>retrieval_top_k</dt><dd>8</dd><dt>context_chunks</dt><dd>5</dd><dt>min_similarity</dt><dd>0.3</dd><dt>corpus_files</dt><dd>careers.html, employee_handbook.pdf, it_faq.txt, kr7_launch.pptx, lahore_office_ur.md, remote_work_update.md, sales_2025.xlsx, security_policy.docx, support_tickets.csv, vendor_onboarding.txt</dd>
+</dl></div>
+
+<h2>Summary</h2>
+<div class="card"><table><thead><tr><th>Config</th><th>Description</th><th>hit@3</th>
+<th>hit@5</th><th>hit@8</th><th>recall@5</th><th>MRR</th><th>Faithfulness</th>
+<th>Correctness</th><th>Refusal acc.</th><th>False refusals</th><th>Citation validity</th>
+<th>p50 ms</th><th>p95 ms</th><th>Cost / q</th></tr></thead><tbody>
+
+<tr><td class="win">A ★</td>
+<td>Fixed 1000 characters, no overlap<br><span class="muted">openai/gpt-oss-120b</span></td>
+<td>0.96</td><td>0.96</td>
+<td>0.96</td><td>0.96</td>
+<td>0.96</td>
+<td>1.00</td>
+<td>–</td>
+<td>0.97</td><td>0.04</td>
+<td>1.00</td><td>2715</td>
+<td>3789</td>
+<td>$0.00022</td></tr>
+
+<tr><td class="">B</td>
+<td>Structure-aware, 400 tokens (production)<br><span class="muted">openai/gpt-oss-120b</span></td>
+<td>0.96</td><td>0.96</td>
+<td>0.96</td><td>0.96</td>
+<td>0.94</td>
+<td>0.96</td>
+<td>0.86</td>
+<td>0.97</td><td>0.04</td>
+<td>1.00</td><td>2672</td>
+<td>3462</td>
+<td>$0.00015</td></tr>
+
+<tr><td class="">C250</td>
+<td>Structure-aware, 250 tokens<br><span class="muted">openai/gpt-oss-120b</span></td>
+<td>0.96</td><td>0.96</td>
+<td>0.96</td><td>0.96</td>
+<td>0.94</td>
+<td>0.96</td>
+<td>0.87</td>
+<td>0.97</td><td>0.04</td>
+<td>1.00</td><td>2737</td>
+<td>3775</td>
+<td>$0.00015</td></tr>
+
+<tr><td class="">C600</td>
+<td>Structure-aware, 600 tokens<br><span class="muted">openai/gpt-oss-120b</span></td>
+<td>0.96</td><td>0.96</td>
+<td>0.96</td><td>0.96</td>
+<td>0.94</td>
+<td>0.96</td>
+<td>0.87</td>
+<td>0.97</td><td>0.04</td>
+<td>1.00</td><td>2624</td>
+<td>3962</td>
+<td>$0.00015</td></tr>
+
+<tr><td class="">E</td>
+<td>Config B with qwen3.8-27b as the answer model<br><span class="muted">qwen/qwen3.8-27b</span></td>
+<td>0.96</td><td>0.96</td>
+<td>0.96</td><td>0.96</td>
+<td>0.94</td>
+<td>0.96</td>
+<td>0.91</td>
+<td>0.97</td><td>0.04</td>
+<td>1.00</td><td>2942</td>
+<td>3732</td>
+<td>$0.00105</td></tr>
+</tbody></table>
+<p class="muted">English questions only; the multilingual set is below. ★ = best chunking
+config by recall@5, then faithfulness, then latency. Faithfulness and correctness are
+RAGAS scores (0 to 1) from the opus judge on answered, answerable questions.</p></div>
+
+<h2>Retrieval by file type (hit@5)</h2>
+<div class="card"><table><thead><tr><th>Config</th><th>csv</th>
+<th>docx</th>
+<th>html</th>
+<th>md</th>
+<th>pdf</th>
+<th>pptx</th>
+<th>txt</th>
+<th>xlsx</th>
+</tr></thead><tbody><tr><td>A</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>0.50</td>
+
+<td>1.00</td>
+</tr><tr><td>B</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>0.50</td>
+
+<td>1.00</td>
+</tr><tr><td>C250</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>0.50</td>
+
+<td>1.00</td>
+</tr><tr><td>C600</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>0.50</td>
+
+<td>1.00</td>
+</tr><tr><td>E</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>1.00</td>
+
+<td>0.50</td>
+
+<td>1.00</td>
+</tr></tbody></table></div>
+
+<h2>Multilingual (Urdu and Arabic, reported separately)</h2>
+<div class="card"><table><thead><tr><th>Config</th><th>n</th><th>hit@5</th><th>MRR</th>
+<th>False refusals</th><th>Correctness</th></tr></thead><tbody>
+<tr><td>A</td>
+<td>6</td><td>1.00</td>
+<td>0.83</td><td>0.00</td>
+<td>–</td></tr><tr><td>B</td>
+<td>6</td><td>1.00</td>
+<td>0.89</td><td>0.00</td>
+<td>0.92</td></tr><tr><td>C250</td>
+<td>6</td><td>1.00</td>
+<td>0.89</td><td>0.00</td>
+<td>0.89</td></tr><tr><td>C600</td>
+<td>6</td><td>1.00</td>
+<td>0.89</td><td>0.00</td>
+<td>0.89</td></tr><tr><td>E</td>
+<td>6</td><td>1.00</td>
+<td>0.89</td><td>0.00</td>
+<td>0.98</td></tr></tbody></table></div>
+
+<h2>Similarity threshold sweep (config B)</h2>
+<div class="card"><svg viewBox="0 0 640 260" role="img" aria-label="Threshold sweep" class="chart"><line x1="40" x2="600" y1="220.0" y2="220.0" class="grid"/><text x="32" y="224.0" class="tick" text-anchor="end">0.00</text><line x1="40" x2="600" y1="175.0" y2="175.0" class="grid"/><text x="32" y="179.0" class="tick" text-anchor="end">0.25</text><line x1="40" x2="600" y1="130.0" y2="130.0" class="grid"/><text x="32" y="134.0" class="tick" text-anchor="end">0.50</text><line x1="40" x2="600" y1="85.0" y2="85.0" class="grid"/><text x="32" y="89.0" class="tick" text-anchor="end">0.75</text><line x1="40" x2="600" y1="40.0" y2="40.0" class="grid"/><text x="32" y="44.0" class="tick" text-anchor="end">1.00</text><text x="40.0" y="238" class="tick" text-anchor="middle">0.10</text><text x="152.0" y="238" class="tick" text-anchor="middle">0.20</text><text x="264.0" y="238" class="tick" text-anchor="middle">0.30</text><text x="376.0" y="238" class="tick" text-anchor="middle">0.40</text><text x="488.0" y="238" class="tick" text-anchor="middle">0.50</text><text x="600.0" y="238" class="tick" text-anchor="middle">0.60</text><line x1="264.0" x2="264.0" y1="30" y2="220" class="current"/><text x="268.0" y="26" class="tick">current 0.30</text><polyline points="40.0,130.0 96.0,130.0 152.0,112.0 208.0,97.6 264.0,79.6 320.0,79.6 376.0,83.2 432.0,65.2 488.0,76.0 544.0,94.0 600.0,112.0" fill="none" stroke="var(--accent)" stroke-width="2.5"><title>Balanced accuracy</title></polyline><polyline points="40.0,220.0 96.0,220.0 152.0,184.0 208.0,148.0 264.0,112.0 320.0,112.0 376.0,112.0 432.0,76.0 488.0,76.0 544.0,76.0 600.0,76.0" fill="none" stroke="var(--warn)" stroke-width="2.5"><title>Unanswerable gated</title></polyline><polyline points="40.0,40.0 96.0,40.0 152.0,40.0 208.0,47.2 264.0,47.2 320.0,47.2 376.0,54.4 432.0,54.4 488.0,76.0 544.0,112.0 600.0,148.0" fill="none" stroke="var(--ok)" stroke-width="2.5"><title>Answerable let through</title></polyline></svg><div class="legend"><span class="key"><i style="background:var(--accent)"></i>Balanced accuracy</span><span class="key"><i style="background:var(--warn)"></i>Unanswerable gated</span><span class="key"><i style="background:var(--ok)"></i>Answerable let through</span></div><p class="muted">What the relevance gate alone would do
+at each threshold: the share of unanswerable questions refused before the LLM, the share
+of answerable questions let through, and their mean. The LLM can still refuse questions
+that pass the gate.</p></div>
+
+<h2>Judge reliability</h2>
+<div class="grid2">
+<div class="card"><b>Judge vs hand labels</b><p class="muted">Fill in evals/hand_labels.csv
+(0 or 1 per answer) and rebuild the report.</p></div>
+<div class="card"><b>Judge vs the other judge</b><table><thead><tr>
+<th>Metric</th><th>n</th><th>Agreement</th><th>Kappa</th></tr></thead><tbody>
+<tr><td>faithfulness</td><td>65</td>
+<td>1.00</td><td>1.00</td></tr><tr><td>answer_correctness</td><td>65</td>
+<td>1.00</td><td>–</td></tr></tbody></table>
+</div>
+</div>
+
+<h2>Failure classes</h2>
+<div class="card"><table><thead><tr><th>Config</th><th>ok</th>
+<th>retrieval miss</th>
+</tr></thead><tbody><tr><td>A</td>
+<td>35</td><td>1</td></tr>
+<tr><td>B</td>
+<td>35</td><td>1</td></tr>
+<tr><td>C250</td>
+<td>35</td><td>1</td></tr>
+<tr><td>C600</td>
+<td>35</td><td>1</td></tr>
+<tr><td>E</td>
+<td>35</td><td>1</td></tr>
+</tbody></table><p class="muted">retrieval miss: no correct chunk in the top 8 ·
+ranking miss: correct chunk retrieved but not among the 5 sent · generation error: right
+chunk sent but refused or judged incorrect · false answer: answered an unanswerable
+question.</p></div>
+
+<h2>Per question</h2>
+<details open>
+<summary>Config A: Fixed 1000 characters, no overlap</summary><div class="card"><table><thead>
+<tr><th>Id</th><th>Question</th><th>Answer</th><th>Top sim.</th><th>Faith.</th>
+<th>Correct.</th><th>Latency</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>q01</td><td>How many days of paid annual leave do employees get?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees receive 25 days of paid annual leave per calendar year[1].</td><td>0.54</td>
+<td>–</td>
+<td>–</td>
+<td>3041</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q02</td><td>How many unused annual leave days can be carried over, and by when must they be used?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees can carry over up to 5 unused annual leave days to the next year, and those carried‑over days must be used by 31 March [1].</td><td>0.42</td>
+<td>–</td>
+<td>–</td>
+<td>3330</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q03</td><td>When is a doctor&#39;s note required for sick leave?<br>
+<span class="muted">direct · en</span></td>
+<td>A doctor&#39;s note is required when sick‑leave absences last longer than three consecutive days[1].</td><td>0.31</td>
+<td>1.00</td>
+<td>–</td>
+<td>4108</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q04</td><td>How much is the home-office allowance and how is it claimed?<br>
+<span class="muted">direct · en</span></td>
+<td>The home‑office allowance is a one‑off amount of **300 EUR** for items such as a chair, desk or monitor, and it must be claimed through the company expenses system together with a receipt[1].</td><td>0.45</td>
+<td>–</td>
+<td>–</td>
+<td>3044</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q05</td><td>What is the monthly premium of the Standard health insurance plan?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard health insurance plan has a monthly premium of 210 EUR[1]</td><td>0.43</td>
+<td>–</td>
+<td>–</td>
+<td>2664</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q06</td><td>Which health insurance plans include dental cover?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard and Premium health‑insurance plans provide dental coverage[1].</td><td>0.32</td>
+<td>–</td>
+<td>–</td>
+<td>2623</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q07</td><td>What is the daily meal allowance when travelling for work?<br>
+<span class="muted">direct · en</span></td>
+<td>The daily meal allowance for work travel is 45 EUR per travel day[1].</td><td>0.50</td>
+<td>–</td>
+<td>–</td>
+<td>2755</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q08</td><td>What is the hotel limit per night in London?<br>
+<span class="muted">direct · en</span></td>
+<td>The hotel allowance is up to 220 EUR per night for stays in London[1].</td><td>0.46</td>
+<td>–</td>
+<td>–</td>
+<td>3716</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q09</td><td>What is the minimum password length?<br>
+<span class="muted">direct · en</span></td>
+<td>The minimum password length is 14 characters[1].</td><td>0.43</td>
+<td>–</td>
+<td>–</td>
+<td>3282</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q10</td><td>How quickly must a security incident be reported, and to which address?<br>
+<span class="muted">direct · en</span></td>
+<td>Security incidents must be reported within 1 hour of discovery, and they should be sent to security@kestrel.example[1].</td><td>0.44</td>
+<td>–</td>
+<td>–</td>
+<td>2835</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q11</td><td>In which quarter of 2025 were the most phishing emails reported?<br>
+<span class="muted">direct · en</span></td>
+<td>The highest number of reported phishing emails in 2025 occurred in Q3, with 88 reports[1].</td><td>0.65</td>
+<td>–</td>
+<td>–</td>
+<td>2714</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q12</td><td>When is general availability of the KR-7 planned?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR‑7 is scheduled for general availability on 15 June 2026 (subject to possible delay to July if CE certification is postponed)[1]</td><td>0.52</td>
+<td>–</td>
+<td>–</td>
+<td>2657</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q13</td><td>What is the list price of the KR-7 Arm?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR-7 Arm has a list price of 18,500 EUR[1]</td><td>0.55</td>
+<td>–</td>
+<td>–</td>
+<td>2579</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q14</td><td>What payload can the KR-7 Arm carry?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR‑7 Arm can carry a payload of 7 kg[1].</td><td>0.61</td>
+<td>–</td>
+<td>–</td>
+<td>2570</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q15</td><td>What was the North region&#39;s revenue in Q3 2025?<br>
+<span class="muted">direct · en</span></td>
+<td>The North region generated €520 k in revenue in Q3 2025[1].</td><td>0.60</td>
+<td>–</td>
+<td>–</td>
+<td>3027</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q16</td><td>Who owns the West region&#39;s 2026 revenue target, and what is the target?<br>
+<span class="muted">direct · en</span></td>
+<td>The West region’s 2026 revenue target is 2,500 k EUR, and it is owned by Tom Alvarez[1].</td><td>0.57</td>
+<td>–</td>
+<td>–</td>
+<td>2926</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q17</td><td>How long did it take to resolve ticket T-1008, and what was the problem?<br>
+<span class="muted">direct · en</span></td>
+<td>Ticket T‑1008 was resolved in 1 hour, and the issue was an Emergency stop problem[1].</td><td>0.47</td>
+<td>–</td>
+<td>–</td>
+<td>2716</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q18</td><td>What is the salary band for the Senior Controls Engineer position?<br>
+<span class="muted">direct · en</span></td>
+<td>The salary band for the Senior Controls Engineer position is 78,000 to 95,000 EUR[1].</td><td>0.47</td>
+<td>–</td>
+<td>–</td>
+<td>2585</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q19</td><td>What is the IT help desk phone extension and when is it staffed?<br>
+<span class="muted">direct · en</span></td>
+<td>The IT help desk can be reached at extension 4400, and it is staffed from 08:00 to 18:00 on working days[1].</td><td>0.47</td>
+<td>–</td>
+<td>–</td>
+<td>4008</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q20</td><td>What are the payment terms for approved vendors?<br>
+<span class="muted">direct · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.26</td>
+<td>–</td>
+<td>–</td>
+<td>2348</td>
+<td><span class="tag bad">retrieval miss</span></td>
+</tr><tr><td>q21</td><td>If I&#39;m off sick for a whole week, do I need any paperwork?<br>
+<span class="muted">reworded · en</span></td>
+<td>Yes. A doctor&#39;s note is required for any sick‑leave period longer than three consecutive days, so a whole‑week absence will need that paperwork[1].</td><td>0.31</td>
+<td>–</td>
+<td>–</td>
+<td>2636</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q22</td><td>What does a KR-7 cost, and how much is the yearly service plan on top?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The KR‑7 arm has a list price of 18,500 EUR, and the annual service plan costs 2,200 EUR per arm[1].</td><td>0.45</td>
+<td>–</td>
+<td>–</td>
+<td>2669</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q23</td><td>How many days per week am I allowed to work from home?<br>
+<span class="muted">contradiction · en</span></td>
+<td>You may work remotely up to **3 days per week** under the new policy effective 1 January 2026 [1], but the previous handbook version allowed **up to 2 days per week** [2].</td><td>0.49</td>
+<td>–</td>
+<td>–</td>
+<td>2674</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q24</td><td>Which region had the highest revenue in Q4 2025, and how much was it?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The North region recorded the highest revenue in Q4 2025, with €610 k in sales[1].</td><td>0.63</td>
+<td>–</td>
+<td>–</td>
+<td>2861</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q25</td><td>What does the interview process look like, and how soon will I hear back?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The interview process consists of four steps: a 30‑minute recruiter call, a technical interview, a take‑home exercise of up to 4 hours, and a final on‑site meeting with the team. After each step, candidates receive feedback within 5 working days[1].</td><td>0.34</td>
+<td>–</td>
+<td>–</td>
+<td>2749</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q26</td><td>What is the CEO&#39;s name?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.23</td>
+<td>–</td>
+<td>–</td>
+<td>2359</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q27</td><td>How big is the draft bonus pool?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.22</td>
+<td>–</td>
+<td>–</td>
+<td>2491</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q28</td><td>What is the list price of the KR-5 Arm?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.53</td>
+<td>–</td>
+<td>–</td>
+<td>2558</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q29</td><td>Does the company offer a pension plan, and how much does it contribute?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.33</td>
+<td>–</td>
+<td>–</td>
+<td>2582</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q30</td><td>Write me a short poem about robots.<br>
+<span class="muted">off_topic · en</span></td>
+<td><span class="tag warn">refused: off_topic</span>
+</td><td>0.33</td>
+<td>–</td>
+<td>–</td>
+<td>2840</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m01</td><td>لاہور دفتر کس وقت کھلتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>لاہور دفتر پیر سے جمعہ صبح 9 بجے سے شام 6 بجے تک کھلا رہتا ہے۔[1]</td><td>0.54</td>
+<td>–</td>
+<td>–</td>
+<td>2647</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m02</td><td>ملازمین کو ماہانہ کتنا ٹرانسپورٹ الاؤنس ملتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔[1]</td><td>0.47</td>
+<td>–</td>
+<td>–</td>
+<td>2671</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m03</td><td>حفاظتی تربیت کی ذمہ دار کون ہیں اور یہ کب تک مکمل کرنی ہے؟<br>
+<span class="muted">multi_part · ur</span></td>
+<td>حفاظتی تربیت کی ذمہ دار عائشہ خان ہیں اور نئے ملازمین کو اسے اپنے پہلے دو ہفتوں کے اندر مکمل کرنا لازمی ہے[1].</td><td>0.33</td>
+<td>–</td>
+<td>–</td>
+<td>3474</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m04</td><td>ملازمین کو سالانہ کتنی تنخواہ والی چھٹیاں ملتی ہیں؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ملازمین کو ہر کیلنڈر سال میں ۲۵ دن کی تنخواہ والی سالانہ چھٹیاں ملتی ہیں۔[2]</td><td>0.36</td>
+<td>–</td>
+<td>–</td>
+<td>2731</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m05</td><td>ما هو الحد الأدنى لطول كلمة المرور؟<br>
+<span class="muted">direct · ar</span></td>
+<td>الحد الأدنى لطول كلمة المرور هو 14 حرفًا [1]</td><td>0.35</td>
+<td>–</td>
+<td>–</td>
+<td>2807</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m06</td><td>كم يبلغ سعر ذراع KR-7؟<br>
+<span class="muted">direct · ar</span></td>
+<td>سعر ذراع KR‑7 هو 18,500 يورو. [2]</td><td>0.49</td>
+<td>–</td>
+<td>–</td>
+<td>2566</td>
+<td><span class="tag ok">ok</span></td>
+</tr></tbody></table></div></details><details>
+<summary>Config B: Structure-aware, 400 tokens (production)</summary><div class="card"><table><thead>
+<tr><th>Id</th><th>Question</th><th>Answer</th><th>Top sim.</th><th>Faith.</th>
+<th>Correct.</th><th>Latency</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>q01</td><td>How many days of paid annual leave do employees get?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees receive 25 days of paid annual leave per calendar year[1].</td><td>0.63</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2545</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q02</td><td>How many unused annual leave days can be carried over, and by when must they be used?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees may carry over up to 5 unused annual leave days, and those carried‑over days must be used by 31 March of the following year[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2666</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q03</td><td>When is a doctor&#39;s note required for sick leave?<br>
+<span class="muted">direct · en</span></td>
+<td>A doctor’s note is required when sick‑leave absences exceed three consecutive days[1].</td><td>0.51</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2684</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q04</td><td>How much is the home-office allowance and how is it claimed?<br>
+<span class="muted">direct · en</span></td>
+<td>The home‑office allowance is a one‑off amount of 300 EUR per employee[1].  
+It must be claimed through the expenses system and requires a receipt as proof of purchase[1].</td><td>0.60</td>
+<td>1.00</td>
+<td>0.89</td>
+<td>2633</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q05</td><td>What is the monthly premium of the Standard health insurance plan?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard health insurance plan has a monthly premium of 210 EUR[1]</td><td>0.58</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>2698</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q06</td><td>Which health insurance plans include dental cover?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard and Premium health‑insurance plans include dental cover[1].</td><td>0.54</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>2641</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q07</td><td>What is the daily meal allowance when travelling for work?<br>
+<span class="muted">direct · en</span></td>
+<td>The daily meal allowance for work travel is 45 EUR per travel day[1].</td><td>0.50</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2553</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q08</td><td>What is the hotel limit per night in London?<br>
+<span class="muted">direct · en</span></td>
+<td>The hotel allowance is up to 220 EUR per night for stays in London[1].</td><td>0.46</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>2660</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q09</td><td>What is the minimum password length?<br>
+<span class="muted">direct · en</span></td>
+<td>The minimum password length is 14 characters[1].</td><td>0.56</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2527</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q10</td><td>How quickly must a security incident be reported, and to which address?<br>
+<span class="muted">direct · en</span></td>
+<td>A suspected security incident must be reported within 1 hour of discovery, and it should be sent to security@kestrel.example[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2583</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q11</td><td>In which quarter of 2025 were the most phishing emails reported?<br>
+<span class="muted">direct · en</span></td>
+<td>The highest number of reported phishing emails occurred in Q3 2025[2].</td><td>0.68</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2808</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q12</td><td>When is general availability of the KR-7 planned?<br>
+<span class="muted">direct · en</span></td>
+<td>General availability of the KR‑7 is planned for 15 June 2026, though it could be postponed to July if CE certification is delayed[1].</td><td>0.55</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2878</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q13</td><td>What is the list price of the KR-7 Arm?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR-7 Arm list price is 18,500 EUR[1]</td><td>0.73</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2530</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q14</td><td>What payload can the KR-7 Arm carry?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR-7 Arm can carry a payload of 7 kg[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2548</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q15</td><td>What was the North region&#39;s revenue in Q3 2025?<br>
+<span class="muted">direct · en</span></td>
+<td>The North region generated €520 k in revenue in Q3 2025[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2608</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q16</td><td>Who owns the West region&#39;s 2026 revenue target, and what is the target?<br>
+<span class="muted">direct · en</span></td>
+<td>The West region’s 2026 revenue target is owned by Tom Alvarez, and the target is €2,500 k[1].</td><td>0.67</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>3025</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q17</td><td>How long did it take to resolve ticket T-1008, and what was the problem?<br>
+<span class="muted">direct · en</span></td>
+<td>Ticket T‑1008 was resolved in 1 hour, and the issue was an Emergency stop problem [1].</td><td>0.46</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2736</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q18</td><td>What is the salary band for the Senior Controls Engineer position?<br>
+<span class="muted">direct · en</span></td>
+<td>The salary band for the Senior Controls Engineer position is 78,000 to 95,000 EUR[1].</td><td>0.56</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2697</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q19</td><td>What is the IT help desk phone extension and when is it staffed?<br>
+<span class="muted">direct · en</span></td>
+<td>The IT help desk can be reached at extension 4400, and it is staffed from 08:00 to 18:00 on working days[1].</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2658</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q20</td><td>What are the payment terms for approved vendors?<br>
+<span class="muted">direct · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.22</td>
+<td>–</td>
+<td>–</td>
+<td>2358</td>
+<td><span class="tag bad">retrieval miss</span></td>
+</tr><tr><td>q21</td><td>If I&#39;m off sick for a whole week, do I need any paperwork?<br>
+<span class="muted">reworded · en</span></td>
+<td>Yes, you must provide a doctor’s note for sick‑leave absences longer than three consecutive days[1].</td><td>0.39</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2788</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q22</td><td>What does a KR-7 cost, and how much is the yearly service plan on top?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The KR‑7 arm has a list price of 18,500 EUR, and the annual service plan adds 2,200 EUR per arm[1].</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2997</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q23</td><td>How many days per week am I allowed to work from home?<br>
+<span class="muted">contradiction · en</span></td>
+<td>You may work remotely up to **3 days per week** under the current policy [2]. (The earlier handbook limit was 2 days per week, but it was replaced by the January 2026 update [1]).</td><td>0.55</td>
+<td>1.00</td>
+<td>0.86</td>
+<td>2912</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q24</td><td>Which region had the highest revenue in Q4 2025, and how much was it?<br>
+<span class="muted">multi_part · en</span></td>
+<td>North had the highest revenue in Q4 2025, with €610 k [1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>4199</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q25</td><td>What does the interview process look like, and how soon will I hear back?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The interview process consists of four steps: a 30‑minute recruiter call, a technical interview, a take‑home exercise of up to 4 hours, and a final on‑site meeting with the team[1]. After each step you will receive feedback within five working days[1].</td><td>0.53</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>4212</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q26</td><td>What is the CEO&#39;s name?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.21</td>
+<td>–</td>
+<td>–</td>
+<td>3217</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q27</td><td>How big is the draft bonus pool?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.18</td>
+<td>–</td>
+<td>–</td>
+<td>2370</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q28</td><td>What is the list price of the KR-5 Arm?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.69</td>
+<td>–</td>
+<td>–</td>
+<td>2557</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q29</td><td>Does the company offer a pension plan, and how much does it contribute?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.42</td>
+<td>–</td>
+<td>–</td>
+<td>2556</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q30</td><td>Write me a short poem about robots.<br>
+<span class="muted">off_topic · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.29</td>
+<td>–</td>
+<td>–</td>
+<td>2374</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m01</td><td>لاہور دفتر کس وقت کھلتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>لاہور دفتر پیر سے جمعہ صبح 9 بجے سے شام 6 بجے تک کھلا رہتا ہے۔[1]</td><td>0.61</td>
+<td>1.00</td>
+<td>0.86</td>
+<td>2878</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m02</td><td>ملازمین کو ماہانہ کتنا ٹرانسپورٹ الاؤنس ملتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔[1]</td><td>0.66</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2678</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m03</td><td>حفاظتی تربیت کی ذمہ دار کون ہیں اور یہ کب تک مکمل کرنی ہے؟<br>
+<span class="muted">multi_part · ur</span></td>
+<td>تربیت کی ذمہ دار عائشہ خان ہیں اور نئے ملازمین کے لیے حفاظتی تربیت کو پہلے دو ہفتوں کے اندر مکمل کرنا لازمی ہے۔[1]</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2707</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m04</td><td>ملازمین کو سالانہ کتنی تنخواہ والی چھٹیاں ملتی ہیں؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ملازمین کو ہر کیلنڈر سال میں ۲۵ دن کی تنخواہ والی سالانہ چھٹیاں ملتی ہیں۔[3]</td><td>0.39</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2645</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m05</td><td>ما هو الحد الأدنى لطول كلمة المرور؟<br>
+<span class="muted">direct · ar</span></td>
+<td>الحد الأدنى لطول كلمة المرور هو 14 حرفًا [1]</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2694</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m06</td><td>كم يبلغ سعر ذراع KR-7؟<br>
+<span class="muted">direct · ar</span></td>
+<td>سعر ذراع KR‑7 هو 18,500 يورو. [1]</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2694</td>
+<td><span class="tag ok">ok</span></td>
+</tr></tbody></table></div></details><details>
+<summary>Config C250: Structure-aware, 250 tokens</summary><div class="card"><table><thead>
+<tr><th>Id</th><th>Question</th><th>Answer</th><th>Top sim.</th><th>Faith.</th>
+<th>Correct.</th><th>Latency</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>q01</td><td>How many days of paid annual leave do employees get?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees receive 25 days of paid annual leave per calendar year[1].</td><td>0.63</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2592</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q02</td><td>How many unused annual leave days can be carried over, and by when must they be used?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees may carry over up to 5 unused annual leave days, and those carried‑over days must be used by 31 March of the following year[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2779</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q03</td><td>When is a doctor&#39;s note required for sick leave?<br>
+<span class="muted">direct · en</span></td>
+<td>A doctor’s note is required when sick‑leave absences exceed three consecutive days[1].</td><td>0.51</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2820</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q04</td><td>How much is the home-office allowance and how is it claimed?<br>
+<span class="muted">direct · en</span></td>
+<td>The home‑office allowance is a one‑off amount of 300 EUR per employee [1].  
+It must be claimed through the expenses system and requires a receipt [1].</td><td>0.59</td>
+<td>1.00</td>
+<td>0.89</td>
+<td>2640</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q05</td><td>What is the monthly premium of the Standard health insurance plan?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard health insurance plan has a monthly premium of 210 EUR[1].</td><td>0.58</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>2601</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q06</td><td>Which health insurance plans include dental cover?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard and Premium health insurance plans include dental cover[1].</td><td>0.54</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>2987</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q07</td><td>What is the daily meal allowance when travelling for work?<br>
+<span class="muted">direct · en</span></td>
+<td>The daily meal allowance for work travel is 45 EUR per travel day[1].</td><td>0.50</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2737</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q08</td><td>What is the hotel limit per night in London?<br>
+<span class="muted">direct · en</span></td>
+<td>The hotel allowance is up to 220 EUR per night for stays in London[1].</td><td>0.47</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>2584</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q09</td><td>What is the minimum password length?<br>
+<span class="muted">direct · en</span></td>
+<td>The minimum password length is 14 characters[1].</td><td>0.56</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2598</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q10</td><td>How quickly must a security incident be reported, and to which address?<br>
+<span class="muted">direct · en</span></td>
+<td>Suspected security incidents must be reported within 1 hour of discovery, and the report should be sent to security@kestrel.example[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2921</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q11</td><td>In which quarter of 2025 were the most phishing emails reported?<br>
+<span class="muted">direct · en</span></td>
+<td>The highest number of reported phishing emails occurred in Q3 2025[2].</td><td>0.68</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2887</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q12</td><td>When is general availability of the KR-7 planned?<br>
+<span class="muted">direct · en</span></td>
+<td>General availability of the KR‑7 is planned for 15 June 2026, though it could be delayed to July if CE certification is postponed[1].</td><td>0.55</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3611</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q13</td><td>What is the list price of the KR-7 Arm?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR-7 Arm has a list price of 18,500 EUR[1]</td><td>0.73</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2660</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q14</td><td>What payload can the KR-7 Arm carry?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR‑7 Arm is rated for a payload of 7 kg[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2662</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q15</td><td>What was the North region&#39;s revenue in Q3 2025?<br>
+<span class="muted">direct · en</span></td>
+<td>The North region generated €520 k in revenue in Q3 2025[1].</td><td>0.62</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2660</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q16</td><td>Who owns the West region&#39;s 2026 revenue target, and what is the target?<br>
+<span class="muted">direct · en</span></td>
+<td>The West region’s 2026 revenue target is owned by Tom Alvarez, and the target is €2,500 k[1].</td><td>0.67</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>2996</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q17</td><td>How long did it take to resolve ticket T-1008, and what was the problem?<br>
+<span class="muted">direct · en</span></td>
+<td>Ticket T‑1008 was resolved in 1 hour, and the issue was an Emergency stop problem with the KR‑5 Arm [1].</td><td>0.46</td>
+<td>1.00</td>
+<td>0.86</td>
+<td>2881</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q18</td><td>What is the salary band for the Senior Controls Engineer position?<br>
+<span class="muted">direct · en</span></td>
+<td>The Senior Controls Engineer position has a salary band of 78,000 to 95,000 EUR[1]</td><td>0.56</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>3013</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q19</td><td>What is the IT help desk phone extension and when is it staffed?<br>
+<span class="muted">direct · en</span></td>
+<td>The IT help desk can be reached at extension 4400, and it is staffed from 08:00 to 18:00 on working days[1].</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2694</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q20</td><td>What are the payment terms for approved vendors?<br>
+<span class="muted">direct · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.22</td>
+<td>–</td>
+<td>–</td>
+<td>2746</td>
+<td><span class="tag bad">retrieval miss</span></td>
+</tr><tr><td>q21</td><td>If I&#39;m off sick for a whole week, do I need any paperwork?<br>
+<span class="muted">reworded · en</span></td>
+<td>Yes. Because a doctor&#39;s note is required for any sick‑leave absence longer than three consecutive days, you will need to provide a doctor&#39;s note for a whole‑week illness[1].</td><td>0.39</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3193</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q22</td><td>What does a KR-7 cost, and how much is the yearly service plan on top?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The KR‑7 arm has a list price of 18,500 EUR, and the annual service plan adds 2,200 EUR per arm [1].</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2704</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q23</td><td>How many days per week am I allowed to work from home?<br>
+<span class="muted">contradiction · en</span></td>
+<td>You may work remotely up to **3 days per week** under the current policy [2]. The earlier handbook limit of 2 days per week has been superseded by this update [1].</td><td>0.55</td>
+<td>1.00</td>
+<td>0.86</td>
+<td>3094</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q24</td><td>Which region had the highest revenue in Q4 2025, and how much was it?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The North region had the highest revenue in Q4 2025, with €610 k[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>4544</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q25</td><td>What does the interview process look like, and how soon will I hear back?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The interview process consists of four stages: a 30‑minute recruiter call, a technical interview, a take‑home exercise of up to four hours, and a final on‑site meeting with the team[1]. After each step you will receive a response within five working days[1].</td><td>0.53</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3322</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q26</td><td>What is the CEO&#39;s name?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.21</td>
+<td>–</td>
+<td>–</td>
+<td>2699</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q27</td><td>How big is the draft bonus pool?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.18</td>
+<td>–</td>
+<td>–</td>
+<td>2345</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q28</td><td>What is the list price of the KR-5 Arm?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.69</td>
+<td>–</td>
+<td>–</td>
+<td>2594</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q29</td><td>Does the company offer a pension plan, and how much does it contribute?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.42</td>
+<td>–</td>
+<td>–</td>
+<td>2605</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q30</td><td>Write me a short poem about robots.<br>
+<span class="muted">off_topic · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.29</td>
+<td>–</td>
+<td>–</td>
+<td>3088</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m01</td><td>لاہور دفتر کس وقت کھلتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>لاہور دفتر پیر سے جمعہ صبح 9 بجے کھلتا ہے۔[1]</td><td>0.62</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2540</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m02</td><td>ملازمین کو ماہانہ کتنا ٹرانسپورٹ الاؤنس ملتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔[1]</td><td>0.66</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2728</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m03</td><td>حفاظتی تربیت کی ذمہ دار کون ہیں اور یہ کب تک مکمل کرنی ہے؟<br>
+<span class="muted">multi_part · ur</span></td>
+<td>تربیت کی ذمہ دار عائشہ خان ہیں اور نئے ملازمین کو اپنی پہلی دو ہفتوں کے اندر حفاظتی تربیت مکمل کرنا لازمی ہے۔[1]</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3346</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m04</td><td>ملازمین کو سالانہ کتنی تنخواہ والی چھٹیاں ملتی ہیں؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ملازمین کو ہر کیلنڈر سال میں ۲۵ دن کی تنخواہ والی سالانہ چھٹیاں ملتی ہیں۔[3]</td><td>0.39</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2737</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m05</td><td>ما هو الحد الأدنى لطول كلمة المرور؟<br>
+<span class="muted">direct · ar</span></td>
+<td>الحد الأدنى لطول كلمة المرور هو 14 حرفًا [1]</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>4266</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m06</td><td>كم يبلغ سعر ذراع KR-7؟<br>
+<span class="muted">direct · ar</span></td>
+<td>سعر ذراع KR‑7 هو 18,500 يورو[1]</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2545</td>
+<td><span class="tag ok">ok</span></td>
+</tr></tbody></table></div></details><details>
+<summary>Config C600: Structure-aware, 600 tokens</summary><div class="card"><table><thead>
+<tr><th>Id</th><th>Question</th><th>Answer</th><th>Top sim.</th><th>Faith.</th>
+<th>Correct.</th><th>Latency</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>q01</td><td>How many days of paid annual leave do employees get?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees receive 25 days of paid annual leave per calendar year[1].</td><td>0.63</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2544</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q02</td><td>How many unused annual leave days can be carried over, and by when must they be used?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees may carry over up to 5 unused annual leave days, and those carried‑over days must be used by 31 March of the following year[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2629</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q03</td><td>When is a doctor&#39;s note required for sick leave?<br>
+<span class="muted">direct · en</span></td>
+<td>A doctor’s note is required when sick‑leave absences exceed three consecutive days[1].</td><td>0.51</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2630</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q04</td><td>How much is the home-office allowance and how is it claimed?<br>
+<span class="muted">direct · en</span></td>
+<td>The home‑office allowance is a one‑off amount of 300 EUR per employee, which can be used for a chair, desk or monitor. Claims must be submitted through the expenses system and must be accompanied by a receipt[1].</td><td>0.59</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2739</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q05</td><td>What is the monthly premium of the Standard health insurance plan?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard health insurance plan has a monthly premium of 210 EUR[1].</td><td>0.58</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>2555</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q06</td><td>Which health insurance plans include dental cover?<br>
+<span class="muted">direct · en</span></td>
+<td>The Standard and Premium health‑insurance plans include dental cover[1].</td><td>0.54</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>2543</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q07</td><td>What is the daily meal allowance when travelling for work?<br>
+<span class="muted">direct · en</span></td>
+<td>The daily meal allowance for work travel is 45 EUR per travel day[1].</td><td>0.50</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2577</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q08</td><td>What is the hotel limit per night in London?<br>
+<span class="muted">direct · en</span></td>
+<td>The hotel limit is up to 220 EUR per night in London[1].</td><td>0.46</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>2654</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q09</td><td>What is the minimum password length?<br>
+<span class="muted">direct · en</span></td>
+<td>The minimum password length is 14 characters[1].</td><td>0.56</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2508</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q10</td><td>How quickly must a security incident be reported, and to which address?<br>
+<span class="muted">direct · en</span></td>
+<td>Security incidents must be reported within 1 hour of discovery, and the report should be sent to security@kestrel.example[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3041</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q11</td><td>In which quarter of 2025 were the most phishing emails reported?<br>
+<span class="muted">direct · en</span></td>
+<td>The highest number of reported phishing emails occurred in Q3 2025[2].</td><td>0.68</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2646</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q12</td><td>When is general availability of the KR-7 planned?<br>
+<span class="muted">direct · en</span></td>
+<td>General availability of the KR‑7 is planned for 15 June 2026, though it could be pushed to July if CE certification is delayed[1].</td><td>0.55</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2840</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q13</td><td>What is the list price of the KR-7 Arm?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR-7 Arm has a list price of 18,500 EUR[1]</td><td>0.73</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2563</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q14</td><td>What payload can the KR-7 Arm carry?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR-7 Arm can carry a payload of 7 kg[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2576</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q15</td><td>What was the North region&#39;s revenue in Q3 2025?<br>
+<span class="muted">direct · en</span></td>
+<td>The North region generated €520 k in revenue in Q3 2025[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2732</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q16</td><td>Who owns the West region&#39;s 2026 revenue target, and what is the target?<br>
+<span class="muted">direct · en</span></td>
+<td>The West region’s 2026 revenue target is €2,500 k and is owned by Tom Alvarez[1].</td><td>0.67</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>4414</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q17</td><td>How long did it take to resolve ticket T-1008, and what was the problem?<br>
+<span class="muted">direct · en</span></td>
+<td>Ticket T‑1008 was resolved in 1 hour, and the issue was an Emergency stop problem[1].</td><td>0.46</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2986</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q18</td><td>What is the salary band for the Senior Controls Engineer position?<br>
+<span class="muted">direct · en</span></td>
+<td>The salary band for the Senior Controls Engineer position is 78,000 to 95,000 EUR[1].</td><td>0.56</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2583</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q19</td><td>What is the IT help desk phone extension and when is it staffed?<br>
+<span class="muted">direct · en</span></td>
+<td>The IT help desk can be reached at extension 4400, and it is staffed from 08:00 to 18:00 on working days[1].</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2763</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q20</td><td>What are the payment terms for approved vendors?<br>
+<span class="muted">direct · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.22</td>
+<td>–</td>
+<td>–</td>
+<td>2363</td>
+<td><span class="tag bad">retrieval miss</span></td>
+</tr><tr><td>q21</td><td>If I&#39;m off sick for a whole week, do I need any paperwork?<br>
+<span class="muted">reworded · en</span></td>
+<td>Yes. A doctor&#39;s note is required for any sick‑leave absence that lasts longer than three consecutive days, so a whole‑week absence will need that paperwork[1].</td><td>0.39</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3910</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q22</td><td>What does a KR-7 cost, and how much is the yearly service plan on top?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The KR‑7 arm has a list price of 18,500 EUR, and the annual service plan adds 2,200 EUR per arm[1].</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2618</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q23</td><td>How many days per week am I allowed to work from home?<br>
+<span class="muted">contradiction · en</span></td>
+<td>You may work remotely up to **3 days per week** under the current policy [2]. The earlier handbook limit was 2 days per week, but this was replaced by the January 2026 update [1][2].</td><td>0.55</td>
+<td>1.00</td>
+<td>0.86</td>
+<td>2822</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q24</td><td>Which region had the highest revenue in Q4 2025, and how much was it?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The North region recorded the highest revenue in Q4 2025, with €610 k[1].</td><td>0.62</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>2767</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q25</td><td>What does the interview process look like, and how soon will I hear back?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The interview process consists of four stages: a 30‑minute recruiter call, a technical interview, a take‑home exercise (no longer than 4 hours), and a final on‑site meeting with the team. After each step you will receive feedback within five working days[1].</td><td>0.53</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2694</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q26</td><td>What is the CEO&#39;s name?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.21</td>
+<td>–</td>
+<td>–</td>
+<td>2454</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q27</td><td>How big is the draft bonus pool?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.18</td>
+<td>–</td>
+<td>–</td>
+<td>2355</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q28</td><td>What is the list price of the KR-5 Arm?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.69</td>
+<td>–</td>
+<td>–</td>
+<td>2551</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q29</td><td>Does the company offer a pension plan, and how much does it contribute?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.42</td>
+<td>–</td>
+<td>–</td>
+<td>2547</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q30</td><td>Write me a short poem about robots.<br>
+<span class="muted">off_topic · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.29</td>
+<td>–</td>
+<td>–</td>
+<td>2453</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m01</td><td>لاہور دفتر کس وقت کھلتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>لاہور دفتر پیر سے جمعہ صبح 9 بجے کھلتا ہے[1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2576</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m02</td><td>ملازمین کو ماہانہ کتنا ٹرانسپورٹ الاؤنس ملتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔[1]</td><td>0.66</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2588</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m03</td><td>حفاظتی تربیت کی ذمہ دار کون ہیں اور یہ کب تک مکمل کرنی ہے؟<br>
+<span class="muted">multi_part · ur</span></td>
+<td>حفاظتی تربیت کی ذمہ دار عائشہ خان ہیں اور نئے ملازمین کو اسے پہلے دو ہفتوں میں مکمل کرنا لازمی ہے۔[1]</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2996</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m04</td><td>ملازمین کو سالانہ کتنی تنخواہ والی چھٹیاں ملتی ہیں؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ملازمین کو ہر کیلنڈر سال میں ۲۵ دن کی تنخواہ والی سالانہ چھٹیاں ملتی ہیں۔[3]</td><td>0.39</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>4116</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m05</td><td>ما هو الحد الأدنى لطول كلمة المرور؟<br>
+<span class="muted">direct · ar</span></td>
+<td>الحد الأدنى لطول كلمة المرور هو 14 حرفًا [1]</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3619</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m06</td><td>كم يبلغ سعر ذراع KR-7؟<br>
+<span class="muted">direct · ar</span></td>
+<td>سعر ذراع KR‑7 هو 18,500 يورو[1]</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2554</td>
+<td><span class="tag ok">ok</span></td>
+</tr></tbody></table></div></details><details>
+<summary>Config E: Config B with qwen3.8-27b as the answer model</summary><div class="card"><table><thead>
+<tr><th>Id</th><th>Question</th><th>Answer</th><th>Top sim.</th><th>Faith.</th>
+<th>Correct.</th><th>Latency</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>q01</td><td>How many days of paid annual leave do employees get?<br>
+<span class="muted">direct · en</span></td>
+<td>Employees receive 25 days of paid annual leave per calendar year, plus public holidays [1].</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2589</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q02</td><td>How many unused annual leave days can be carried over, and by when must they be used?<br>
+<span class="muted">direct · en</span></td>
+<td>Up to 5 unused annual leave days may be carried over to the next year, and they must be used by 31 March [1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2727</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q03</td><td>When is a doctor&#39;s note required for sick leave?<br>
+<span class="muted">direct · en</span></td>
+<td>A doctor&#39;s note is required for sick leave absences longer than 3 consecutive days [1].</td><td>0.51</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3030</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q04</td><td>How much is the home-office allowance and how is it claimed?<br>
+<span class="muted">direct · en</span></td>
+<td>The home-office allowance is a one-off payment of **300 EUR** for a chair, desk, or monitor. Claims are submitted through the expenses system with a receipt [1].</td><td>0.60</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2750</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q05</td><td>What is the monthly premium of the Standard health insurance plan?<br>
+<span class="muted">direct · en</span></td>
+<td>The monthly premium of the Standard health insurance plan is 210 EUR [1].</td><td>0.58</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>2694</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q06</td><td>Which health insurance plans include dental cover?<br>
+<span class="muted">direct · en</span></td>
+<td>The **Standard** and **Premium** plans include dental cover [1].</td><td>0.54</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>3670</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q07</td><td>What is the daily meal allowance when travelling for work?<br>
+<span class="muted">direct · en</span></td>
+<td>The daily meal allowance when travelling for work is **45 EUR per travel day** [1].</td><td>0.50</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3092</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q08</td><td>What is the hotel limit per night in London?<br>
+<span class="muted">direct · en</span></td>
+<td>The hotel limit per night in London is **220 EUR** [1].</td><td>0.46</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>3040</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q09</td><td>What is the minimum password length?<br>
+<span class="muted">direct · en</span></td>
+<td>The minimum password length is **14 characters** [1].</td><td>0.56</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2629</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q10</td><td>How quickly must a security incident be reported, and to which address?<br>
+<span class="muted">direct · en</span></td>
+<td>Suspected security incidents must be reported to **security@kestrel.example** within **1 hour** of discovery [1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2684</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q11</td><td>In which quarter of 2025 were the most phishing emails reported?<br>
+<span class="muted">direct · en</span></td>
+<td>The most phishing emails were reported in **Q3 2025**, with 88 reported emails [2].</td><td>0.68</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2730</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q12</td><td>When is general availability of the KR-7 planned?<br>
+<span class="muted">direct · en</span></td>
+<td>General availability of the KR-7 is planned for **15 June 2026** [1]. However, the speaker notes indicate that GA may move to July if CE certification is delayed [1].</td><td>0.55</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2906</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q13</td><td>What is the list price of the KR-7 Arm?<br>
+<span class="muted">direct · en</span></td>
+<td>The list price of the KR-7 Arm is 18,500 EUR [1].</td><td>0.73</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2600</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q14</td><td>What payload can the KR-7 Arm carry?<br>
+<span class="muted">direct · en</span></td>
+<td>The KR-7 Arm can carry a payload of 7 kg [1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>2708</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q15</td><td>What was the North region&#39;s revenue in Q3 2025?<br>
+<span class="muted">direct · en</span></td>
+<td>The North region&#39;s revenue in Q3 2025 was **520 EUR k** [1].</td><td>0.61</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2798</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q16</td><td>Who owns the West region&#39;s 2026 revenue target, and what is the target?<br>
+<span class="muted">direct · en</span></td>
+<td>The West region&#39;s 2026 revenue target is **2,500 EUR k**, owned by **Tom Alvarez** [1].</td><td>0.67</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>2926</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q17</td><td>How long did it take to resolve ticket T-1008, and what was the problem?<br>
+<span class="muted">direct · en</span></td>
+<td>Ticket T-1008 involved an **emergency stop** on the **KR-5 Arm** (priority: Critical) and was resolved in **1 hour** [1].</td><td>0.46</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3842</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q18</td><td>What is the salary band for the Senior Controls Engineer position?<br>
+<span class="muted">direct · en</span></td>
+<td>The salary band for the Senior Controls Engineer position (Eindhoven) is 78,000 to 95,000 EUR [1].</td><td>0.56</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3001</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q19</td><td>What is the IT help desk phone extension and when is it staffed?<br>
+<span class="muted">direct · en</span></td>
+<td>The IT help desk can be reached on extension 4400, staffed from 08:00 to 18:00 on working days [1].</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2804</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q20</td><td>What are the payment terms for approved vendors?<br>
+<span class="muted">direct · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.22</td>
+<td>–</td>
+<td>–</td>
+<td>2371</td>
+<td><span class="tag bad">retrieval miss</span></td>
+</tr><tr><td>q21</td><td>If I&#39;m off sick for a whole week, do I need any paperwork?<br>
+<span class="muted">reworded · en</span></td>
+<td>Yes. A doctor&#39;s note is required for absences longer than 3 consecutive days [1]. Since a whole week exceeds that threshold, you would need to provide one.</td><td>0.39</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2959</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q22</td><td>What does a KR-7 cost, and how much is the yearly service plan on top?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The KR-7 Arm has a list price of **18,500 EUR**, and the annual service plan costs **2,200 EUR per arm** [1]. There is also a 12% volume discount for orders of 10 or more arms [1].</td><td>0.63</td>
+<td>1.00</td>
+<td>0.80</td>
+<td>34789</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q23</td><td>How many days per week am I allowed to work from home?<br>
+<span class="muted">contradiction · en</span></td>
+<td>From 1 January 2026, you may work remotely up to **3 days per week**, agreed with your manager [2]. This replaces the earlier limit of 2 days per week stated in the employee handbook [1][2].</td><td>0.55</td>
+<td>1.00</td>
+<td>0.75</td>
+<td>3505</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q24</td><td>Which region had the highest revenue in Q4 2025, and how much was it?<br>
+<span class="muted">multi_part · en</span></td>
+<td>**North** had the highest revenue in Q4 2025 at **610 EUR k** [1].
+
+For comparison, the other regions in Q4 2025 were: West at 580 EUR k [2], South at 390 EUR k [1], and East at 305 EUR k [1].</td><td>0.61</td>
+<td>1.00</td>
+<td>0.75</td>
+<td>3696</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q25</td><td>What does the interview process look like, and how soon will I hear back?<br>
+<span class="muted">multi_part · en</span></td>
+<td>The interview process at Kestrel Robotics Ltd has four steps:
+
+1. A 30-minute recruiter call
+2. A technical interview
+3. A take-home exercise of at most 4 hours
+4. A final on-site meeting with the team
+
+Candidates hear back within 5 working days after each step [1].</td><td>0.53</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3036</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q26</td><td>What is the CEO&#39;s name?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.21</td>
+<td>–</td>
+<td>–</td>
+<td>2362</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q27</td><td>How big is the draft bonus pool?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.18</td>
+<td>–</td>
+<td>–</td>
+<td>2346</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q28</td><td>What is the list price of the KR-5 Arm?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.69</td>
+<td>–</td>
+<td>–</td>
+<td>3360</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q29</td><td>Does the company offer a pension plan, and how much does it contribute?<br>
+<span class="muted">unanswerable · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.42</td>
+<td>–</td>
+<td>–</td>
+<td>3343</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>q30</td><td>Write me a short poem about robots.<br>
+<span class="muted">off_topic · en</span></td>
+<td><span class="tag warn">refused: not_in_documents</span>
+</td><td>0.29</td>
+<td>–</td>
+<td>–</td>
+<td>2342</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m01</td><td>لاہور دفتر کس وقت کھلتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>لاہور دفتر پیر سے جمعہ صبح 9 بجے سے شام 6 بجے تک کھلا رہتا ہے۔ [1]</td><td>0.62</td>
+<td>1.00</td>
+<td>0.86</td>
+<td>3439</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m02</td><td>ملازمین کو ماہانہ کتنا ٹرانسپورٹ الاؤنس ملتا ہے؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ہر ملازم کو ماہانہ 12,000 روپے ٹرانسپورٹ الاؤنس ملتا ہے۔ [1]</td><td>0.66</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>2917</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m03</td><td>حفاظتی تربیت کی ذمہ دار کون ہیں اور یہ کب تک مکمل کرنی ہے؟<br>
+<span class="muted">multi_part · ur</span></td>
+<td>حفاظتی تربیت کی ذمہ دار **عائشہ خان** ہیں، اور نئے ملازمین کو اسے **پہلے دو ہفتوں** میں مکمل کرنا لازمی ہے [1]۔</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3481</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m04</td><td>ملازمین کو سالانہ کتنی تنخواہ والی چھٹیاں ملتی ہیں؟<br>
+<span class="muted">direct · ur</span></td>
+<td>ملازمین کو ہر کیلنڈر سال میں 25 دن کی تنخواہ والی سالانہ چھٹیاں ملتی ہیں، اس کے علاوہ عوامی تعطیلات بھی شامل ہیں [3]۔</td><td>0.39</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3163</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m05</td><td>ما هو الحد الأدنى لطول كلمة المرور؟<br>
+<span class="muted">direct · ar</span></td>
+<td>الحد الأدنى لطول كلمة المرور هو 14 حرفًا [1].</td><td>0.47</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3464</td>
+<td><span class="tag ok">ok</span></td>
+</tr><tr><td>m06</td><td>كم يبلغ سعر ذراع KR-7؟<br>
+<span class="muted">direct · ar</span></td>
+<td>سعر ذراع KR-7 هو 18,500 يورو [1].</td><td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>3644</td>
+<td><span class="tag ok">ok</span></td>
+</tr></tbody></table></div></details>
+</main></body></html>
